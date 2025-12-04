@@ -2,6 +2,10 @@ name: "Github Actions Cleaner"
 description: "Clean disk space on GitHub runner."
 author: "Serhii Krupskyi"
 
+branding:
+  icon: "delete"
+  color: "blue"
+
 inputs:
   remove-all:
     description: "If true, remove all"
