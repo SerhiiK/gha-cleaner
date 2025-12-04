@@ -1,0 +1,45 @@
+name: "Github Actions Cleaner"
+description: "Clean disk space on GitHub runner."
+author: "Serhii Krupskyi"
+
+inputs:
+  remove-all:
+    description: "If true, remove all"
+    required: false
+    default: "false"
+  remove-browsers:
+    description: "If true, remove browsers chromium, edge? firefox"
+    required: false
+    default: "false"
+  remove-android-sdk:
+    description: "If true, remove Android SDK."
+    required: false
+    default: "true"
+  remove-powershell:
+    description: "If true, remove Powershell"
+    required: false
+    default: "true"
+runs:
+  using: "composite"
+  steps:
+    - name: Disk space before cleanup
+      shell: bash
+      run: |
+        echo "Disk space before cleanup:"
+        df -h
+    - name: Remove Android SDK
+      if: inputs.remove-android-sdk == 'true'
+      shell: bash
+      run: sudo rm sudo rm -rf /usr/local/lib/android/sdk
+    - name: Remove remove-browsers
+      if: inputs.remove-browsers == 'true'
+      shell: bash
+      run: |
+        sudo rm -rf /usr/local/share/chromium
+        sudo rm -rf /opt/microsoft/msedge
+        sudo rm -rf /usr/lib/firefox
+    - name: Remove remove-powershell
+      if: inputs.remove-browsers == 'true'
+      shell: bash
+      run: |
+        sudo rm -rf sudo rm -rf /usr/local/share/powershell /opt/microsoft/powershell
