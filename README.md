@@ -31,7 +31,7 @@ steps:
 
 ## Examples
 
-See the `example` folder for ready-to-use workflows.
+See the `examples` folder for ready-to-use workflows.
 
 ## Safety notes
 
