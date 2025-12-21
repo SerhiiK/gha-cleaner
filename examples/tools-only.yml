@@ -8,6 +8,6 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Remove tools
-        uses: SerhiiK/gha-cleaner@main
+        uses: SerhiiK/gha-cleaner@v1.0
         with:
           remove-tools: "true"

@@ -6,7 +6,7 @@ Clean disk space on GitHub runners by removing unused tools, SDKs, browsers, and
 
 ```yaml
 steps:
-  - uses: SerhiiK/gha-cleaner
+  - uses: SerhiiK/gha-cleaner@v1.0
     with:
       remove-browsers: "true"
       remove-languages: "true"

@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Remove Android SDK and browsers
-        uses: SerhiiK/gha-cleaner@main
+        uses: SerhiiK/gha-cleaner@v1.0
         with:
           remove-android-sdk: "true"
           remove-browsers: "true"

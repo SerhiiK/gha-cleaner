@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Clean disk space
-        uses: SerhiiK/gha-cleaner@main
+        uses: SerhiiK/gha-cleaner@v1.0
         with:
           remove-languages: "true"
           remove-tools: "true"

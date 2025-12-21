@@ -8,6 +8,6 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Clean disk space
-        uses: SerhiiK/gha-cleaner@main
+        uses: SerhiiK/gha-cleaner@v1.0
         with:
           remove-all: "true"
