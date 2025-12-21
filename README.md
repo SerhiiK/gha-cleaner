@@ -15,12 +15,14 @@ steps:
 
 ## Inputs
 
-- `remove-all` (default: `"false"`): Remove all supported languages, SDKs, tools, and browsers.
-- `remove-android-sdk` (default: `"true"`): Remove Android SDK at `/usr/local/lib/android/sdk`.
-- `remove-browsers` (default: `"false"`): Remove Chromium, Edge, and Firefox.
-- `remove-languages` (default: `"false"`): Remove JVM, .NET, Swift, GHCup, Rust, Julia.
-- `remove-tools` (default: `"false"`): Remove Azure CLI, Google SDKs, pipx, hosted toolcache, Microsoft tools.
-- `remove-powershell` (default: `"true"`): Remove PowerShell.
+| Input | Default | Description |
+| --- | --- | --- |
+| `remove-all` | `"false"` | Remove all supported languages, SDKs, tools, and browsers. |
+| `remove-android-sdk` | `"true"` | Remove Android SDK at `/usr/local/lib/android/sdk`. |
+| `remove-browsers` | `"false"` | Remove Chromium, Edge, and Firefox. |
+| `remove-languages` | `"false"` | Remove JVM, .NET, Swift, GHCup, Rust, Julia. |
+| `remove-tools` | `"false"` | Remove Azure CLI, Google SDKs, pipx, hosted toolcache, Microsoft tools. |
+| `remove-powershell` | `"true"` | Remove PowerShell. |
 
 ## Remove all vs granular inputs
 
@@ -29,23 +31,7 @@ steps:
 
 ## Examples
 
-Minimal example (delete browsers only):
-
-```yaml
-steps:
-  - uses: SerhiiK/gha-cleaner@main
-    with:
-      remove-browsers: "true"
-```
-
-Full cleanup (everything supported):
-
-```yaml
-steps:
-  - uses: SerhiiK/gha-cleaner@main
-    with:
-      remove-all: "true"
-```
+See the `example` folder for ready-to-use workflows.
 
 ## Safety notes
 

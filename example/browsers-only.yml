@@ -1,0 +1,13 @@
+name: Clean Browsers Only
+
+on:
+  workflow_dispatch:
+
+jobs:
+  clean_browsers:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Remove browsers
+        uses: SerhiiK/gha-cleaner@main
+        with:
+          remove-browsers: "true"

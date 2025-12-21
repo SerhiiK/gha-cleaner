@@ -1,0 +1,14 @@
+name: Clean Android SDK and Browsers
+
+on:
+  workflow_dispatch:
+
+jobs:
+  clean_android_browsers:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Remove Android SDK and browsers
+        uses: SerhiiK/gha-cleaner@main
+        with:
+          remove-android-sdk: "true"
+          remove-browsers: "true"

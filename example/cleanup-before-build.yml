@@ -1,0 +1,16 @@
+name: Cleanup Before Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clean disk space
+        uses: SerhiiK/gha-cleaner@main
+        with:
+          remove-languages: "true"
+          remove-tools: "true"
+      - run: make build

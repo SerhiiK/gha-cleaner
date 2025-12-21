@@ -1,0 +1,13 @@
+name: Clean Tools Only
+
+on:
+  workflow_dispatch:
+
+jobs:
+  clean_tools:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Remove tools
+        uses: SerhiiK/gha-cleaner@main
+        with:
+          remove-tools: "true"
