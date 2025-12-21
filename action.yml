@@ -34,16 +34,42 @@ runs:
     - name: Remove Android SDK
       if: inputs.remove-android-sdk == 'true'
       shell: bash
-      run: sudo rm sudo rm -rf /usr/local/lib/android/sdk
-    - name: Remove remove-browsers
+      run: sudo rm -rf /usr/local/lib/android/sdk
+    - name: Remove browsers
       if: inputs.remove-browsers == 'true'
       shell: bash
       run: |
         sudo rm -rf /usr/local/share/chromium
         sudo rm -rf /opt/microsoft/msedge
         sudo rm -rf /usr/lib/firefox
-    - name: Remove remove-powershell
-      if: inputs.remove-browsers == 'true'
+    - name: Remove Powershell
+      if: inputs.remove-powershell == 'true'
       shell: bash
       run: |
-        sudo rm -rf sudo rm -rf /usr/local/share/powershell /opt/microsoft/powershell
+        sudo rm -rf /usr/local/share/powershell /opt/microsoft/powershell
+    - name: Remove all
+      if: inputs.remove-all == 'true'
+      shell: bash
+      run: |
+        sudo rm -rf /usr/lib/jvm
+        sudo rm -rf /usr/share/dotnet
+        sudo rm -rf /usr/share/swift
+        sudo rm -rf /usr/local/.ghcup
+        sudo rm -rf /home/runner/.rustup
+        sudo rm -rf /usr/local/julia*
+        sudo rm -rf /usr/local/lib/android/sdk
+        sudo rm -rf /usr/local/share/chromium
+        sudo rm -rf /opt/microsoft/msedge
+        sudo rm -rf /usr/lib/firefox
+        sudo rm -rf /opt/az
+        sudo rm -rf /usr/local/share/powershell /opt/microsoft/powershell
+        sudo rm -rf /opt/hostedtoolcache
+        sudo rm -rf /opt/google
+        sudo rm -rf /opt/pipx
+        sudo rm -rf /opt/microsoft
+        sudo rm -rf /opt/google-cloud-sdk
+    - name: Disk space after cleanup
+      shell: bash
+      run: |
+        echo "Disk space after cleanup:"
+        df -h

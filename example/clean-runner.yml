@@ -1,0 +1,13 @@
+name: Clean Runner Disk Space
+
+on:
+  workflow_dispatch:
+
+jobs:
+  clean_space:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Clean disk space
+        uses: SerhiiK/gha-cleaner@main
+        with:
+          remove-all: "true"
