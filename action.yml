@@ -15,6 +15,14 @@ inputs:
     description: "If true, remove browsers chromium, edge? firefox"
     required: false
     default: "false"
+  remove-languages:
+    description: "If true, remove preinstalled languages and runtimes."
+    required: false
+    default: "false"
+  remove-tools:
+    description: "If true, remove SDKs and tools."
+    required: false
+    default: "false"
   remove-android-sdk:
     description: "If true, remove Android SDK."
     required: false
@@ -42,6 +50,26 @@ runs:
         sudo rm -rf /usr/local/share/chromium
         sudo rm -rf /opt/microsoft/msedge
         sudo rm -rf /usr/lib/firefox
+    - name: Remove languages
+      if: inputs.remove-languages == 'true'
+      shell: bash
+      run: |
+        sudo rm -rf /usr/lib/jvm
+        sudo rm -rf /usr/share/dotnet
+        sudo rm -rf /usr/share/swift
+        sudo rm -rf /usr/local/.ghcup
+        sudo rm -rf /home/runner/.rustup
+        sudo rm -rf /usr/local/julia*
+    - name: Remove tools
+      if: inputs.remove-tools == 'true'
+      shell: bash
+      run: |
+        sudo rm -rf /opt/az
+        sudo rm -rf /opt/hostedtoolcache
+        sudo rm -rf /opt/google
+        sudo rm -rf /opt/pipx
+        sudo rm -rf /opt/microsoft
+        sudo rm -rf /opt/google-cloud-sdk
     - name: Remove Powershell
       if: inputs.remove-powershell == 'true'
       shell: bash

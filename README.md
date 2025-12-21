@@ -10,4 +10,6 @@ steps:
   - uses: SerhiiK/gha-cleaner
     with:
       remove-browsers: "true"
+      remove-languages: "true"
+      remove-tools: "true"
 ```
